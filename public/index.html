@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Board — Secure Application Portal</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Internship Board</h1>
+        <p class="subtitle">Browse open roles and submit a validated application</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="simulateErrorBtn" class="btn btn-outline">
+          Test Error &amp; Retry State
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="board-section" aria-labelledby="listings-heading">
+      <div class="section-head">
+        <h2 id="listings-heading">Open Internships</h2>
+        <span id="resultCount" class="badge">Loading...</span>
+      </div>
+
+      <form id="filterForm" class="filters" novalidate>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search title, skill, or location..."
+          aria-label="Search internships"
+        />
+        <select id="domainFilter" aria-label="Filter by domain">
+          <option value="">All Domains</option>
+          <option value="Full Stack Development">Full Stack Development</option>
+          <option value="UI/UX">UI/UX</option>
+          <option value="Data Analytics">Data Analytics</option>
+          <option value="Cyber Security">Cyber Security</option>
+        </select>
+        <select id="modeFilter" aria-label="Filter by mode">
+          <option value="">All Modes</option>
+          <option value="Remote">Remote</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="On-site">On-site</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+      </form>
+
+      <div id="loadingState" class="state-box" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading internships from the API...</p>
+      </div>
+
+      <div id="errorState" class="state-box error-box hidden" role="alert">
+        <p id="errorMessage">Unable to load internships.</p>
+        <button type="button" id="retryBtn" class="btn btn-primary">Retry</button>
+      </div>
+
+      <div id="emptyState" class="state-box hidden">
+        <p>No internships match your filters.</p>
+        <button type="button" id="resetFiltersBtn" class="btn btn-outline">Reset filters</button>
+      </div>
+
+      <div id="internshipList" class="card-grid"></div>
+    </section>
+
+    <aside class="form-section" aria-labelledby="apply-heading">
+      <div class="panel">
+        <h2 id="apply-heading">Apply for an Internship</h2>
+        <p class="muted">Validated on both client and server with rate-limit protection.</p>
+
+        <div id="formStatus" class="alert hidden" role="status" aria-live="polite"></div>
+
+        <form id="applicationForm" novalidate>
+          <div class="field">
+            <label for="internshipId">Internship Role *</label>
+            <select id="internshipId" name="internshipId" required>
+              <option value="">Select a role...</option>
+            </select>
+            <small class="field-error" data-error-for="internshipId"></small>
+          </div>
+
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" minlength="2" maxlength="80" required placeholder="e.g., Jatin Sharma" />
+            <small class="field-error" data-error-for="fullName"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" maxlength="120" required placeholder="you@example.com" />
+            <small class="field-error" data-error-for="email"></small>
+          </div>
+
+          <div class="field">
+            <label for="portfolioUrl">Portfolio / GitHub URL (optional)</label>
+            <input type="url" id="portfolioUrl" name="portfolioUrl" placeholder="https://github.com/username" />
+            <small class="field-error" data-error-for="portfolioUrl"></small>
+          </div>
+
+          <div class="field">
+            <label for="coverNote">Why are you a good fit? * <span class="muted">(min 20 chars)</span></label>
+            <textarea id="coverNote" name="coverNote" rows="4" minlength="20" maxlength="1000" required placeholder="Share your relevant projects and skills..."></textarea>
+            <small class="field-error" data-error-for="coverNote"></small>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+            Submit Application
+          </button>
+        </form>
+      </div>
+
+      <div class="panel recent-panel">
+        <h3>Recent Submissions</h3>
+        <ul id="recentApplications" class="recent-list">
+          <li class="muted">No applications yet.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
